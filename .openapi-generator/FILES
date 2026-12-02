@@ -615,6 +615,7 @@ docs/V2RuleAuthFunctionRequest.md
 docs/V2RuleAuthRequest.md
 docs/V2RuleBotChallenge.md
 docs/V2RuleBotChallengeAction.md
+docs/V2RuleBotChallengeActionRobotChallengeVerifiedBots.md
 docs/V2RuleBotChallengeRequest.md
 docs/V2RuleContentFilter.md
 docs/V2RuleContentFilterAction.md
@@ -1291,6 +1292,7 @@ quantcdn/models/v2_rule_auth_function_request.py
 quantcdn/models/v2_rule_auth_request.py
 quantcdn/models/v2_rule_bot_challenge.py
 quantcdn/models/v2_rule_bot_challenge_action.py
+quantcdn/models/v2_rule_bot_challenge_action_robot_challenge_verified_bots.py
 quantcdn/models/v2_rule_bot_challenge_request.py
 quantcdn/models/v2_rule_content_filter.py
 quantcdn/models/v2_rule_content_filter_action.py
@@ -1961,6 +1963,7 @@ test/test_v2_rule_auth_function_request.py
 test/test_v2_rule_auth_request.py
 test/test_v2_rule_bot_challenge.py
 test/test_v2_rule_bot_challenge_action.py
+test/test_v2_rule_bot_challenge_action_robot_challenge_verified_bots.py
 test/test_v2_rule_bot_challenge_request.py
 test/test_v2_rule_content_filter.py
 test/test_v2_rule_content_filter_action.py

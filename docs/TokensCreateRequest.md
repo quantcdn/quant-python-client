@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **preset** | **str** | Preset scope bundle | [optional] 
 **scopes** | **List[str]** | Individual scopes (mutually exclusive with preset) | [optional] 
 **projects** | **List[int]** | Project IDs to restrict this token to | [optional] 
+**applications** | **List[str]** | Quant Cloud application names to restrict this token to. The token can then reach only these applications and their environments. Each application must exist in the organization. | [optional] 
 **expires_in** | **str** | Token expiration period | [optional] 
 
 ## Example

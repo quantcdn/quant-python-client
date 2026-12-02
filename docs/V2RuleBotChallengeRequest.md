@@ -34,6 +34,7 @@ Name | Type | Description | Notes
 **robot_challenge_type** | **str** | Challenge type (invisible or checkbox) | 
 **robot_challenge_verification_ttl** | **int** | Verification TTL in seconds | [optional] [default to 10800]
 **robot_challenge_challenge_ttl** | **int** | Challenge TTL in seconds | [optional] [default to 30]
+**robot_challenge_verified_bots** | [**V2RuleBotChallengeActionRobotChallengeVerifiedBots**](V2RuleBotChallengeActionRobotChallengeVerifiedBots.md) |  | [optional] 
 
 ## Example
 
