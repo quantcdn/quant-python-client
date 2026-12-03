@@ -22,6 +22,7 @@ from quantcdn.api.ai_tools_api import AIToolsApi
 from quantcdn.api.ai_usage_api import AIUsageApi
 from quantcdn.api.ai_vector_database_api import AIVectorDatabaseApi
 from quantcdn.api.alert_channels_api import AlertChannelsApi
+from quantcdn.api.application_database_api import ApplicationDatabaseApi
 from quantcdn.api.applications_api import ApplicationsApi
 from quantcdn.api.backup_management_api import BackupManagementApi
 from quantcdn.api.cdn_metrics_api import CDNMetricsApi

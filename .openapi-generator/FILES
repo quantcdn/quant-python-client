@@ -55,6 +55,11 @@ docs/AlertChannelsApi.md
 docs/Application.md
 docs/ApplicationCache.md
 docs/ApplicationDatabase.md
+docs/ApplicationDatabaseApi.md
+docs/ApplicationDatabaseEnvironmentCredentialsSecretsInner.md
+docs/ApplicationDatabaseError.md
+docs/ApplicationDatabasePendingModifications.md
+docs/ApplicationDatabases.md
 docs/ApplicationDeploymentInformationInner.md
 docs/ApplicationFilesystem.md
 docs/ApplicationImageReference.md
@@ -182,6 +187,8 @@ docs/DecideToolProposalRequest.md
 docs/DeleteAIAgent200Response.md
 docs/DeleteAISession200Response.md
 docs/DeleteAgentOverlay200Response.md
+docs/DeleteApplicationDatabaseRequest.md
+docs/DeleteApplicationDatabaseResponse.md
 docs/DeleteAutoMode200Response.md
 docs/DeleteBackup200Response.md
 docs/DeleteCustomTool200Response.md
@@ -364,6 +371,10 @@ docs/PostSlackBotMessageRequest.md
 docs/ProjectsApi.md
 docs/ProjectsDelete409Response.md
 docs/ProjectsDelete503Response.md
+docs/PromoteApplicationDatabaseResponse.md
+docs/PromoteApplicationDatabaseResponseRedeployFailedInner.md
+docs/ProvisionApplicationDatabaseAccepted.md
+docs/ProvisionApplicationDatabaseRequest.md
 docs/PurgeApi.md
 docs/PurgeCreate200Response.md
 docs/PurgeCreateRequest.md
@@ -378,6 +389,9 @@ docs/QueryVectorCollection200ResponsePagination.md
 docs/QueryVectorCollection200ResponseResultsInner.md
 docs/QueryVectorCollectionRequest.md
 docs/QueryVectorCollectionRequestFilter.md
+docs/ResizeApplicationDatabaseRequest.md
+docs/ResizeApplicationDatabaseResponse.md
+docs/ResizeApplicationDatabaseResponseChanges.md
 docs/ResourceAttachment.md
 docs/ResourcesApi.md
 docs/RestoreDatabase202Response.md
@@ -694,6 +708,7 @@ quantcdn/api/ai_tools_api.py
 quantcdn/api/ai_usage_api.py
 quantcdn/api/ai_vector_database_api.py
 quantcdn/api/alert_channels_api.py
+quantcdn/api/application_database_api.py
 quantcdn/api/applications_api.py
 quantcdn/api/backup_management_api.py
 quantcdn/api/cdn_metrics_api.py
@@ -759,6 +774,10 @@ quantcdn/models/alert_channel_summary.py
 quantcdn/models/application.py
 quantcdn/models/application_cache.py
 quantcdn/models/application_database.py
+quantcdn/models/application_database_environment_credentials_secrets_inner.py
+quantcdn/models/application_database_error.py
+quantcdn/models/application_database_pending_modifications.py
+quantcdn/models/application_databases.py
 quantcdn/models/application_deployment_information_inner.py
 quantcdn/models/application_filesystem.py
 quantcdn/models/application_image_reference.py
@@ -875,6 +894,8 @@ quantcdn/models/decide_tool_proposal_request.py
 quantcdn/models/delete_agent_overlay200_response.py
 quantcdn/models/delete_ai_agent200_response.py
 quantcdn/models/delete_ai_session200_response.py
+quantcdn/models/delete_application_database_request.py
+quantcdn/models/delete_application_database_response.py
 quantcdn/models/delete_auto_mode200_response.py
 quantcdn/models/delete_backup200_response.py
 quantcdn/models/delete_custom_tool200_response.py
@@ -1050,6 +1071,10 @@ quantcdn/models/post_slack_bot_message201_response.py
 quantcdn/models/post_slack_bot_message_request.py
 quantcdn/models/projects_delete409_response.py
 quantcdn/models/projects_delete503_response.py
+quantcdn/models/promote_application_database_response.py
+quantcdn/models/promote_application_database_response_redeploy_failed_inner.py
+quantcdn/models/provision_application_database_accepted.py
+quantcdn/models/provision_application_database_request.py
 quantcdn/models/purge_create200_response.py
 quantcdn/models/purge_create_request.py
 quantcdn/models/purge_org_resource200_response.py
@@ -1063,6 +1088,9 @@ quantcdn/models/query_vector_collection200_response_pagination.py
 quantcdn/models/query_vector_collection200_response_results_inner.py
 quantcdn/models/query_vector_collection_request.py
 quantcdn/models/query_vector_collection_request_filter.py
+quantcdn/models/resize_application_database_request.py
+quantcdn/models/resize_application_database_response.py
+quantcdn/models/resize_application_database_response_changes.py
 quantcdn/models/resource_attachment.py
 quantcdn/models/restore_database202_response.py
 quantcdn/models/restore_database_request.py
@@ -1403,6 +1431,11 @@ test/test_alert_channels_api.py
 test/test_application.py
 test/test_application_cache.py
 test/test_application_database.py
+test/test_application_database_api.py
+test/test_application_database_environment_credentials_secrets_inner.py
+test/test_application_database_error.py
+test/test_application_database_pending_modifications.py
+test/test_application_databases.py
 test/test_application_deployment_information_inner.py
 test/test_application_filesystem.py
 test/test_application_image_reference.py
@@ -1529,6 +1562,8 @@ test/test_decide_tool_proposal_request.py
 test/test_delete_agent_overlay200_response.py
 test/test_delete_ai_agent200_response.py
 test/test_delete_ai_session200_response.py
+test/test_delete_application_database_request.py
+test/test_delete_application_database_response.py
 test/test_delete_auto_mode200_response.py
 test/test_delete_backup200_response.py
 test/test_delete_custom_tool200_response.py
@@ -1712,6 +1747,10 @@ test/test_post_slack_bot_message_request.py
 test/test_projects_api.py
 test/test_projects_delete409_response.py
 test/test_projects_delete503_response.py
+test/test_promote_application_database_response.py
+test/test_promote_application_database_response_redeploy_failed_inner.py
+test/test_provision_application_database_accepted.py
+test/test_provision_application_database_request.py
 test/test_purge_api.py
 test/test_purge_create200_response.py
 test/test_purge_create_request.py
@@ -1726,6 +1765,9 @@ test/test_query_vector_collection200_response_pagination.py
 test/test_query_vector_collection200_response_results_inner.py
 test/test_query_vector_collection_request.py
 test/test_query_vector_collection_request_filter.py
+test/test_resize_application_database_request.py
+test/test_resize_application_database_response.py
+test/test_resize_application_database_response_changes.py
 test/test_resource_attachment.py
 test/test_resources_api.py
 test/test_restore_database202_response.py
