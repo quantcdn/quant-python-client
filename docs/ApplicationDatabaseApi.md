@@ -104,7 +104,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_application_database**
-> ApplicationDatabase get_application_database(organisation, application, instance_id)
+> ApplicationDatabaseInstance get_application_database(organisation, application, instance_id)
 
 Get one database of an application
 
@@ -116,7 +116,7 @@ Poll this for a database being added: status is provisioning, ready or failed.
 
 ```python
 import quantcdn
-from quantcdn.models.application_database import ApplicationDatabase
+from quantcdn.models.application_database_instance import ApplicationDatabaseInstance
 from quantcdn.rest import ApiException
 from pprint import pprint
 
@@ -166,7 +166,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**ApplicationDatabase**](ApplicationDatabase.md)
+[**ApplicationDatabaseInstance**](ApplicationDatabaseInstance.md)
 
 ### Authorization
 
