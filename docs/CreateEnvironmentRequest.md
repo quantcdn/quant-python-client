@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **spot_configuration** | [**SpotConfiguration**](SpotConfiguration.md) |  | [optional] 
 **environment** | [**List[CreateEnvironmentRequestEnvironmentInner]**](CreateEnvironmentRequestEnvironmentInner.md) | Environment variables to inject | [optional] 
 **merge_environment** | **bool** | Whether to merge environment variables with cloned ones (true) or replace them (false). Default: false | [optional] 
+**database** | [**CreateEnvironmentRequestDatabase**](CreateEnvironmentRequestDatabase.md) |  | [optional] 
 
 ## Example
 

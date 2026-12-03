@@ -7,9 +7,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **org_name** | **str** |  | [optional] 
 **app_name** | **str** |  | [optional] 
-**active** | [**ApplicationDatabase**](ApplicationDatabase.md) |  | [optional] 
-**next** | [**ApplicationDatabase**](ApplicationDatabase.md) |  | [optional] 
-**previous** | [**ApplicationDatabase**](ApplicationDatabase.md) |  | [optional] 
+**active** | [**ApplicationDatabaseInstance**](ApplicationDatabaseInstance.md) |  | [optional] 
+**next** | [**ApplicationDatabaseInstance**](ApplicationDatabaseInstance.md) |  | [optional] 
+**previous** | [**ApplicationDatabaseInstance**](ApplicationDatabaseInstance.md) |  | [optional] 
 
 ## Example
 

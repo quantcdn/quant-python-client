@@ -56,9 +56,10 @@ docs/Application.md
 docs/ApplicationCache.md
 docs/ApplicationDatabase.md
 docs/ApplicationDatabaseApi.md
-docs/ApplicationDatabaseEnvironmentCredentialsSecretsInner.md
 docs/ApplicationDatabaseError.md
-docs/ApplicationDatabasePendingModifications.md
+docs/ApplicationDatabaseInstance.md
+docs/ApplicationDatabaseInstanceEnvironmentCredentialsSecretsInner.md
+docs/ApplicationDatabaseInstancePendingModifications.md
 docs/ApplicationDatabases.md
 docs/ApplicationDeploymentInformationInner.md
 docs/ApplicationFilesystem.md
@@ -157,6 +158,8 @@ docs/CreateCustomTool201Response.md
 docs/CreateCustomToolRequest.md
 docs/CreateEnvironment403Response.md
 docs/CreateEnvironmentRequest.md
+docs/CreateEnvironmentRequestDatabase.md
+docs/CreateEnvironmentRequestDatabaseCopyFrom.md
 docs/CreateEnvironmentRequestEnvironmentInner.md
 docs/CreateFilterPolicyRequest.md
 docs/CreateFilterPolicyRequestRulesInner.md
@@ -774,9 +777,10 @@ quantcdn/models/alert_channel_summary.py
 quantcdn/models/application.py
 quantcdn/models/application_cache.py
 quantcdn/models/application_database.py
-quantcdn/models/application_database_environment_credentials_secrets_inner.py
 quantcdn/models/application_database_error.py
-quantcdn/models/application_database_pending_modifications.py
+quantcdn/models/application_database_instance.py
+quantcdn/models/application_database_instance_environment_credentials_secrets_inner.py
+quantcdn/models/application_database_instance_pending_modifications.py
 quantcdn/models/application_databases.py
 quantcdn/models/application_deployment_information_inner.py
 quantcdn/models/application_filesystem.py
@@ -866,6 +870,8 @@ quantcdn/models/create_custom_tool201_response.py
 quantcdn/models/create_custom_tool_request.py
 quantcdn/models/create_environment403_response.py
 quantcdn/models/create_environment_request.py
+quantcdn/models/create_environment_request_database.py
+quantcdn/models/create_environment_request_database_copy_from.py
 quantcdn/models/create_environment_request_environment_inner.py
 quantcdn/models/create_filter_policy_request.py
 quantcdn/models/create_filter_policy_request_rules_inner.py
@@ -1432,9 +1438,10 @@ test/test_application.py
 test/test_application_cache.py
 test/test_application_database.py
 test/test_application_database_api.py
-test/test_application_database_environment_credentials_secrets_inner.py
 test/test_application_database_error.py
-test/test_application_database_pending_modifications.py
+test/test_application_database_instance.py
+test/test_application_database_instance_environment_credentials_secrets_inner.py
+test/test_application_database_instance_pending_modifications.py
 test/test_application_databases.py
 test/test_application_deployment_information_inner.py
 test/test_application_filesystem.py
@@ -1533,6 +1540,8 @@ test/test_create_custom_tool201_response.py
 test/test_create_custom_tool_request.py
 test/test_create_environment403_response.py
 test/test_create_environment_request.py
+test/test_create_environment_request_database.py
+test/test_create_environment_request_database_copy_from.py
 test/test_create_environment_request_environment_inner.py
 test/test_create_filter_policy_request.py
 test/test_create_filter_policy_request_rules_inner.py
