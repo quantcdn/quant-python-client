@@ -118,6 +118,14 @@ Create a new durable orchestration for batch processing.
      *
      * **Auto-start:**
      * By default, the orchestration starts immediately. Set `autoStart: false` to create in pending state.
+     *
+     * **Item keys:**
+     * Items may carry an `itemKey` (1-200 characters, letters, digits and `. _ : @ / = + -`, starting with a
+     * letter or digit, unique per orchestration; default `item-<position>`). It identifies the item in the batch
+     * results. Poll `GET .../orchestrations/{orchestrationId}` for status and `.../batches` for per-item results.
+     * The platform's 400 validation errors are returned unchanged.
+     *
+     * With failed items the run ends `completed_with_failures`, otherwise `completed`.
 
 ### Example
 
@@ -189,8 +197,9 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **201** | Orchestration created |  -  |
-**400** | Invalid request |  -  |
+**400** | Invalid request (platform validation error, returned unchanged: bad itemKey, duplicate itemKey, ...) |  -  |
 **403** | Access denied |  -  |
+**422** | Invalid request fields (portal validation, e.g. a &#x60;delivery&#x60; field, which is not supported) |  -  |
 **500** | Failed to create orchestration |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -288,6 +297,9 @@ Get orchestration details including status and progress.
      * - `completed`: Successfully processed
      * - `failed`: Failed processing
      * - `pending`: Awaiting processing
+     *
+     * **Status:** `pending`, `running`, `paused`, `completed`, `completed_with_failures`, `failed`, `cancelled`.
+     * `completed_with_failures` is the end state when the run finished but at least one item failed.
 
 ### Example
 
@@ -365,11 +377,11 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_orchestration_batches**
-> ListOrchestrationBatches200Response list_orchestration_batches(organisation, orchestration_id, limit=limit, cursor=cursor)
+> ListOrchestrationBatches200Response list_orchestration_batches(organisation, orchestration_id, limit=limit, start_after=start_after, status=status, cursor=cursor)
 
 List Orchestration Batches
 
-Get history of batches processed by this orchestration. Returns paginated batch records with status and item counts.
+Get history of batches processed by this orchestration. Returns paginated batch records with status and item counts, ordered by batch index. Each entry in a batch's `results` carries the item's `itemKey` and `outcome`: `{status: succeeded|failed, output, error: {reason, message}, model, usage}`, with `output` present when `succeeded` and `error` present when `failed`. Poll this endpoint for per-item results. To page through results, pass the `nextToken` from the previous response as `startAfter`; when `nextToken` is absent there are no more pages.
 
 ### Example
 
@@ -403,12 +415,14 @@ with quantcdn.ApiClient(configuration) as api_client:
     api_instance = quantcdn.AIOrchestrationsApi(api_client)
     organisation = 'organisation_example' # str | The organisation machine name
     orchestration_id = 'orchestration_id_example' # str | Orchestration identifier
-    limit = 20 # int | Maximum number of batches to return (optional) (default to 20)
-    cursor = 'cursor_example' # str | Pagination cursor from previous response (optional)
+    limit = 25 # int | Maximum number of batches to return (optional) (default to 25)
+    start_after = 56 # int | Return batches with a batch index greater than this value. Use the `nextToken` from the previous response. (optional)
+    status = 'failed' # str | Only return batches with this status. The platform does not yet apply `startAfter` to status-filtered queries, so only the first page of a filtered result is reachable. (optional)
+    cursor = 'cursor_example' # str | Deprecated. Any string is accepted. A batch index (digits) is treated as `startAfter`, which wins when both are given. Any other value is ignored: the platform has no opaque cursor. (optional)
 
     try:
         # List Orchestration Batches
-        api_response = api_instance.list_orchestration_batches(organisation, orchestration_id, limit=limit, cursor=cursor)
+        api_response = api_instance.list_orchestration_batches(organisation, orchestration_id, limit=limit, start_after=start_after, status=status, cursor=cursor)
         print("The response of AIOrchestrationsApi->list_orchestration_batches:\n")
         pprint(api_response)
     except Exception as e:
@@ -424,8 +438,10 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **organisation** | **str**| The organisation machine name | 
  **orchestration_id** | **str**| Orchestration identifier | 
- **limit** | **int**| Maximum number of batches to return | [optional] [default to 20]
- **cursor** | **str**| Pagination cursor from previous response | [optional] 
+ **limit** | **int**| Maximum number of batches to return | [optional] [default to 25]
+ **start_after** | **int**| Return batches with a batch index greater than this value. Use the &#x60;nextToken&#x60; from the previous response. | [optional] 
+ **status** | **str**| Only return batches with this status. The platform does not yet apply &#x60;startAfter&#x60; to status-filtered queries, so only the first page of a filtered result is reachable. | [optional] 
+ **cursor** | **str**| Deprecated. Any string is accepted. A batch index (digits) is treated as &#x60;startAfter&#x60;, which wins when both are given. Any other value is ignored: the platform has no opaque cursor. | [optional] 
 
 ### Return type
 
@@ -447,6 +463,7 @@ Name | Type | Description  | Notes
 **200** | Batch history |  -  |
 **403** | Access denied |  -  |
 **404** | Orchestration not found |  -  |
+**422** | Invalid query parameters |  -  |
 **500** | Failed to list orchestration batches |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -497,7 +514,7 @@ with quantcdn.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = quantcdn.AIOrchestrationsApi(api_client)
     organisation = 'organisation_example' # str | The organisation machine name
-    status = 'status_example' # str | Filter by orchestration status (optional)
+    status = 'status_example' # str | Filter by orchestration status. `completed_with_failures` is the end state when the run finished but at least one item failed. (optional)
     limit = 20 # int | Maximum number of results (optional) (default to 20)
     cursor = 'cursor_example' # str | Pagination cursor from previous response (optional)
 
@@ -518,7 +535,7 @@ with quantcdn.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **organisation** | **str**| The organisation machine name | 
- **status** | **str**| Filter by orchestration status | [optional] 
+ **status** | **str**| Filter by orchestration status. &#x60;completed_with_failures&#x60; is the end state when the run finished but at least one item failed. | [optional] 
  **limit** | **int**| Maximum number of results | [optional] [default to 20]
  **cursor** | **str**| Pagination cursor from previous response | [optional] 
 

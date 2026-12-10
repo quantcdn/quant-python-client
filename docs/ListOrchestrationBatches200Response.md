@@ -5,8 +5,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**orchestration_id** | **str** |  | [optional] 
+**status** | **str** | Current orchestration status | [optional] 
+**progress** | **object** | Orchestration progress counters | [optional] 
 **batches** | [**List[ListOrchestrationBatches200ResponseBatchesInner]**](ListOrchestrationBatches200ResponseBatchesInner.md) |  | [optional] 
-**next_cursor** | **str** |  | [optional] 
+**next_token** | **int** | Batch index to pass as &#x60;startAfter&#x60; to fetch the next page. Absent on the last page. | [optional] 
+**next_cursor** | **str** | Deprecated alias of &#x60;nextToken&#x60; as a string, for clients written before &#x60;startAfter&#x60;. Pass it as &#x60;cursor&#x60; or &#x60;startAfter&#x60;. | [optional] 
 
 ## Example
 
