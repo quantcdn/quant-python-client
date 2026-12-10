@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **type** | **str** | Input source type (api type not yet supported) | 
-**items** | **List[object]** | Static items (for type&#x3D;static) | [optional] 
+**items** | [**List[CreateOrchestrationRequestInputSourceItemsInner]**](CreateOrchestrationRequestInputSourceItemsInner.md) | Static items (for type&#x3D;static) | [optional] 
 **task_query** | **object** | Task query filters (for type&#x3D;task_query) | [optional] 
 **generator_prompt** | **str** | AI prompt (for type&#x3D;generator) | [optional] 
 

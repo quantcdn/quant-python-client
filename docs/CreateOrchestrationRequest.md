@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **batch_size** | **int** | Items per batch | [optional] [default to 10]
 **concurrency** | **int** | Concurrent items within a batch | [optional] [default to 1]
 **stop_condition** | [**CreateOrchestrationRequestStopCondition**](CreateOrchestrationRequestStopCondition.md) |  | [optional] 
+**retry_policy** | [**CreateOrchestrationRequestRetryPolicy**](CreateOrchestrationRequestRetryPolicy.md) |  | [optional] 
 **assigned_skills** | **List[str]** | Skill IDs to assign | [optional] 
 **context** | **object** | Optional context merged into each item before processing (e.g. shared credentials or endpoints) | [optional] 
 **auto_start** | **bool** | Whether to start immediately | [optional] [default to True]

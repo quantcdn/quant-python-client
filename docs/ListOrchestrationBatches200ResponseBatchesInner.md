@@ -5,6 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**index** | **int** | Batch index; the value used for &#x60;startAfter&#x60;/&#x60;nextToken&#x60; | [optional] 
 **batch_id** | **str** |  | [optional] 
 **orchestration_id** | **str** |  | [optional] 
 **iteration** | **int** |  | [optional] 
@@ -15,6 +16,7 @@ Name | Type | Description | Notes
 **started_at** | **datetime** |  | [optional] 
 **completed_at** | **datetime** |  | [optional] 
 **error** | **str** |  | [optional] 
+**results** | [**List[ListOrchestrationBatches200ResponseBatchesInnerResultsInner]**](ListOrchestrationBatches200ResponseBatchesInnerResultsInner.md) | Per-item results | [optional] 
 
 ## Example
 
