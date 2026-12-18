@@ -5,11 +5,18 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**deployment_id** | **str** | Deployment identifier | [optional] 
-**task_definition_arn** | **str** | Task definition ARN used | [optional] 
+**deployment_id** | **str** | Deprecated: not returned | [optional] 
+**task_definition_arn** | **str** | Deprecated: not returned | [optional] 
 **created_at** | **datetime** | Deployment creation timestamp | [optional] 
-**status** | **str** | Deployment status | [optional] 
-**image_tag** | **str** | Image tag deployed | [optional] 
+**updated_at** | **datetime** | Last change to the deployment | [optional] 
+**status** | **str** | Deployment status: PRIMARY, ACTIVE or INACTIVE | [optional] 
+**rollout_state** | **str** | IN_PROGRESS, COMPLETED or FAILED | [optional] 
+**rollout_state_reason** | **str** | Why the rollout is in its state | [optional] 
+**desired_count** | **int** | Tasks the deployment wants | [optional] 
+**pending_count** | **int** | Tasks that are starting | [optional] 
+**running_count** | **int** | Tasks that run | [optional] 
+**failed_tasks** | **int** | Tasks that failed to start | [optional] 
+**image_tag** | **str** | Deprecated: not returned | [optional] 
 
 ## Example
 
